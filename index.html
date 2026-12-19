@@ -231,6 +231,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
       <a href="#cennik" data-i="nav_price">Cennik</a>
       <a href="#jak" data-i="nav_how">Jak kupić</a>
       <a href="#faq">FAQ</a>
+      <a href="#" id="nav-acc" data-i="nav_acc">Konto</a>
       <a href="#" id="nav-order" style="display:none">Moje zamówienie</a>
     </div>
     <div class="lang" role="group" aria-label="Język / Language">
@@ -407,6 +408,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
     </div>
     <a class="btn btn-main" id="m-go" href="#" target="_blank" rel="noopener" style="width:100%" data-i="m_go">Zamów</a>
     <p class="note" id="m-note"></p>
+    <p class="note"><a id="m-acc" href="#" data-i="acc_buy">Wolisz kupić z kontem? Zaloguj się lub załóż konto</a></p>
   </div>
 </div>
 
@@ -424,6 +426,9 @@ const CONFIG = {
   discord: "https://discord.gg/nnpRduATne",  // stałe zaproszenie na Discord STClient (nie wygasa)
   api: "https://stclient-licencje.onrender.com"  // serwer licencji i sklepu (zakup bez płatności albo przez Przelewy24 - decyduje serwer, przełącznik w STClient Panel)
 };
+// Panel konta (rejestracja, logowanie, zakupy, licencje, kody, Discord) działa na serwerze licencji - to ten sam adres co API
+{ const a = document.getElementById("nav-acc"), b = document.getElementById("m-acc");
+  if (a) a.href = CONFIG.api + "/konto/#/logowanie"; if (b) b.href = CONFIG.api + "/konto/#/sklep"; }
 
 const PLANS = {
   "1m": {pl:"1 miesiąc", en:"1 month", price:30, code:"1M"},
@@ -433,7 +438,7 @@ const PLANS = {
 
 const T = {
   en: {
-    nav_feat:"Features", nav_price:"Pricing", nav_how:"How to buy", nav_buy:"Buy now",
+    nav_feat:"Features", nav_price:"Pricing", nav_how:"How to buy", nav_buy:"Buy now", nav_acc:"Account", acc_buy:"Prefer buying with an account? Log in or sign up",
     tag:"The most advanced Minecraft cheat client", h1:"the Minecraft client that gives you the edge.",
     lead:"STClient is currently the most advanced Minecraft cheat client — combat, visuals and automation in one place. Pick a plan, get your license right away and join the community on Discord.",
     cta1:"See plans", cta2:"Join Discord", f1:"monthly plan", f2:"modules in 9 tabs", mods:"modules", f3:"support on Discord",
